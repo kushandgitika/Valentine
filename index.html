@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Go on a Date?</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to top, #ffcccc, #ffe6f0);
+    text-align: center;
+    padding-top: 50px;
+    overflow: hidden;
+  }
+  h1 {
+    color: #d6006c;
+    font-size: 2.2em;
+    margin-bottom: 40px;
+  }
+  button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 10px;
+    margin: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  #yesBtn {
+    background-color: #ff4da6;
+    color: white;
+  }
+  #noBtn {
+    background-color: #ffcccb;
+    color: #d6006c;
+    position: absolute;
+  }
+  .hidden {
+    display: none;
+  }
+  /* Balloons animation */
+  .balloon {
+    width: 50px;
+    height: 70px;
+    background: red;
+    border-radius: 50% 50% 50% 50%;
+    position: absolute;
+    bottom: -100px;
+    animation: rise 5s linear infinite;
+  }
+  @keyframes rise {
+    0% { bottom: -100px; }
+    100% { bottom: 100vh; }
+  }
+  /* Heart pop animation */
+  .heart {
+    font-size: 3em;
+    color: red;
+    position: absolute;
+    animation: pop 1s forwards;
+  }
+  @keyframes pop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.5); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Will you go on a date with me, Gitika Sahu? 💖</h1>
+<div id="buttons">
+  <button id="yesBtn">Yes 😍</button>
+  <button id="noBtn">No 😢</button>
+</div>
+
+<script>
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const buttonsDiv = document.getElementById('buttons');
+
+  let noClickCount = 0;
+
+  // Position the No button randomly to dodge
+  function moveNoButton() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  }
+
+  // When Yes is clicked
+  yesBtn.addEventListener('click', () => {
+    buttonsDiv.innerHTML = `<h1>I knew it! I love you, Gitika! ❤️💖</h1>`;
+    showBalloonsAndHearts();
+  });
+
+  // When No is clicked
+  noBtn.addEventListener('mouseenter', moveNoButton); // dodge button on hover
+
+  noBtn.addEventListener('click', () => {
+    noClickCount++;
+    if(noClickCount === 1) {
+      buttonsDiv.innerHTML = `<h1>Seriously?? 😳</h1>
+      <button id="yesBtn">Yes 😍</button>
+      <button id="noBtn">No 😢</button>`;
+      reattachEvents();
+    } else if(noClickCount === 2) {
+      buttonsDiv.innerHTML = `<h1>Think again! 😥💘</h1>
+      <button id="yesBtn">Yes 😍</button>
+      <button id="noBtn">No 😢</button>`;
+      reattachEvents();
+    }
+  });
+
+  // Function to reattach event listeners after DOM update
+  function reattachEvents() {
+    const yesBtnNew = document.getElementById('yesBtn');
+    const noBtnNew = document.getElementById('noBtn');
+
+    yesBtnNew.addEventListener('click', () => {
+      buttonsDiv.innerHTML = `<h1>I knew it! I love you, Gitika! ❤️💖</h1>`;
+      showBalloonsAndHearts();
+    });
+
+    noBtnNew.addEventListener('mouseenter', () => {
+      moveNoButton();
+    });
+
+    noBtnNew.addEventListener('click', () => {
+      noClickCount++;
+      if(noClickCount >= 3) {
+        alert("Okay, you can't escape 😘💖");
+      }
+    });
+  }
+
+  // Balloons and heart animation
+  function showBalloonsAndHearts() {
+    // create multiple balloons
+    for(let i=0; i<10; i++){
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      balloon.style.background = `hsl(${Math.random()*360}, 70%, 60%)`;
+      balloon.style.left = Math.random() * window.innerWidth + 'px';
+      balloon.style.animationDuration = 3 + Math.random()*2 + 's';
+      document.body.appendChild(balloon);
+    }
+
+    // popping hearts
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.top = Math.random() * window.innerHeight + 'px';
+      heart.textContent = '❤️';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1000);
+    }, 500);
+  }
+
+</script>
+
+</body>
+</html>
